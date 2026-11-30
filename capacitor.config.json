@@ -1,5 +1,6 @@
 {
   "appId": "com.marskernel.codegen",
   "appName": "مولد الأكواد",
-  "webDir": "www"
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
 }
