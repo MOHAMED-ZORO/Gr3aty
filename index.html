@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>الجبر والهندسة التحليلية</title>
+<title>الفصل الدراسي 3 - هندسة البرمجيات</title>
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#10261a;--g:#12c465;--glow:#12c46559;--line:#d3f0df;color-scheme:light}
 :root.dark{--bg:#0b120e;--card:#121d17;--ink:#e8f7ee;--g:#2ee67f;--glow:#2ee67f55;--line:#20382b;color-scheme:dark}
@@ -29,64 +29,75 @@ iframe{width:100%;height:100%;border:0}
 #warn{margin:0;padding:8px 14px;text-align:center}
 .row{display:flex;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px var(--g)}
 .row>*{flex:1}
-#yt{background:var(--g);border-color:var(--g);color:#04200f;font-weight:bold}
+#open{background:var(--g);border-color:var(--g);color:#04200f;font-weight:bold}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main button{font-weight:bold}
+.miss{padding:20px 16px;border:1.5px dashed var(--line);border-radius:14px;opacity:.65}
+nav{max-width:900px;margin:auto;padding:12px 16px 0;display:flex;gap:10px;align-items:center}
+h1{font-size:clamp(1.1rem,4.5vw,1.7rem)}
 </style>
 </head>
 <body>
 <header><h1 id="course"></h1><button id="mode">الوضع الداكن</button></header>
+<nav><button id="up">رجوع</button></nav>
 <main id="list"></main>
 <dialog id="box">
   <div class="top"><button id="close">رجوع</button><h2 id="name"></h2></div>
-  <p id="warn" hidden>المشغل يعمل بعد نشر الصفحة على الإنترنت. للمشاهدة الآن اضغط «الانتقال إلى YouTube».</p>
-  <div class="stage"><iframe id="player" title="مشغل المحاضرة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p id="warn" hidden>العرض المباشر يعمل بعد نشر الصفحة. للمشاهدة الآن استخدم زر الفتح في الأسفل.</p>
+  <div class="stage"><iframe id="player" title="عرض المحاضرة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="row">
-    <a class="btn" id="yt" target="_blank" rel="noopener">الانتقال إلى YouTube</a>
+    <a class="btn" id="open" target="_blank" rel="noopener">الانتقال إلى YouTube</a>
     <a class="btn" id="dl" target="_blank" rel="noopener">تحميل المحاضرة</a>
   </div>
 </dialog>
 <script>
-// اكتب اسم المادة هنا
-const COURSE = "الجبر والهندسة التحليلية";
-// [العنوان، معرف الفيديو أو قائمة التشغيل، رابط ملف التحميل (اختياري)]
-const L = [
-["المحاضرة 1","BWlCe99QfoM",""],
-["المحاضرة 2 - الجزء 1","O-LQZ_XkQ3g",""],
-["المحاضرة 2 - الجزء 2","E4QaJPeKazo",""],
-["المحاضرة 2 - الجزء 3","CSwQX9_hPpg",""],
-["المحاضرة 3","PLbVXnhLhCR4E",""],
-["المحاضرة 4","xBLM6waFT0g",""],
-["المحاضرة 5","SSASJdR-wqE",""],
-["المحاضرة 6","K_3n2k4xUjc",""],
-["المحاضرة 7","PLfY_qKEXvvp0",""],
-["المحاضرة 8","PLYT2FtXZpAQ4",""],
-["المحاضرة 9","PLJCcB8a2ct5o",""],
-["المحاضرة 10","PLHJ_hH9kyplg",""],
-["المحاضرة 11","-9DXz79Ydjc",""],
-["المحاضرة 12","PLUF5QxF8dJv0",""],
-["المحاضرة 13","MUTc1PKprNc",""]
-];
 const $ = id => document.getElementById(id);
-$("course").textContent = document.title = COURSE;
-for (const [i, [title, id, file]] of L.entries()) {
-  const b = document.createElement("button");
-  b.textContent = title;
-  b.style.animationDelay = i * 40 + "ms";
-  b.onclick = () => {
-    const isList = id.startsWith("PL");
-    $("name").textContent = title;
-    $("player").src = "https://www.youtube.com/embed/" + (isList ? "videoseries?list=" + id + "&" : id + "?") + "playsinline=1&rel=0";
-    $("yt").href = isList ? "https://www.youtube.com/playlist?list=" + id : "https://youtu.be/" + id;
-    $("dl").hidden = !file;
-    if (file) $("dl").href = file;
-    $("box").showModal();
-  };
-  $("list").append(b);
+// المجلد: {n: الاسم, c: المحتويات}  |  الملف: [الاسم, "d:معرف Drive" أو "y:معرف YouTube" أو "" إذا لم ينزل]
+const ROOT = {"n": "الفصل الدراسي 3 - هندسة البرمجيات", "c": [{"n": "مبادئ هندسة البرمجيات", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1VfkxtGTuXXpiGJEJieqhQSMnW1XqSPmg"], ["المحاضرة 2", "d:1wvaV1kHrCpa7uc023D9pZTqxpyLT5HBH"], ["المحاضرة 3", "d:1H3BQjPbVlu1F9EQMwNSsYzhM0aNQ7VxQ"], ["المحاضرة 4", "d:1CK58rzI8EpGZJE-5sq3L23k4-RoAsrG7"], ["المحاضرة 5 - الجزء 1", "d:1CqhU4pDdM18WoOt399yK4fGTwgYewjyh"], ["المحاضرة 5 - الجزء 2", "d:1rLJQgaOpzqBVrH7WG6iMENbRuplHg4Zo"], ["المحاضرة 6 - الجزء 1", ""], ["المحاضرة 6 - الجزء 2", "d:1ka5ze5sOgO7B_XvYVXdYyZYBdNpO58u8"], ["المحاضرة 7 - الجزء 1", ""], ["المحاضرة 7 - الجزء 2", "d:1iXrHgkOku188MnouDRnCKlbw_3E8wp8c"], ["المحاضرة 8", "d:1TD2eiGHmLYphZSiTL6kMHQulpGjZqrX1"], ["المحاضرة 9 - الجزء 1", ""], ["المحاضرة 9 - الجزء 2", "d:15V0kQqAv2bJkvUgBABzjPQ-q5HeClI_2"]]}, {"n": "لابات", "c": [["لاب 1", "d:105C9GD4xo31plwJYV7xHrh7HGRav71uf"], ["لاب 2", "d:1kcGqDRTaCis6RQ4PkSkMkLItsUN2jNJq"], ["لاب 3", "d:1g-p-T4GRvh2UZGrP3nc5FEv45-weaTo2"], ["لاب 4", "d:1jysAPcJSEN_VHLgTqb5qvJIATZ7Xq5hc"], ["لاب 5", "d:1GkOXPaC65h3EtOru1keOnXtEJIm6kwOf"], ["لاب 6", "d:1G_j5XosfXjyuqpfUynEPuyz8hjP5W-IH"], ["لاب 7", "d:1HPJSKoYMpyJn8BdkEePAJsnz2kFadDLH"], ["لاب 8+9", "d:17KlCCAMUV2XqJCx3Gp7iafZCLHT8HPCZ"], ["شرح خاص بلاب 8+9", "d:1c0ZNEw8FjHGlatuSeKKBhIeCbQ7OYn6m"]]}]}, {"n": "الجبر والهندسة التحليلية", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:11PupZRYCilbVeVid6XaN0CWo_OWMw6T1"], ["المحاضرة 2", "d:1aPxWqSE1XlLIW9T5PZoGXT3JjIpn-E7z"], ["المحاضرة 3", "d:1ivBMdA6eYmkGyFRczt57g_uqroVya9pz"]]}, {"n": "فيديوهات", "c": [["المحاضرة 1", "y:BWlCe99QfoM"], ["المحاضرة 2 - الجزء 1", "y:O-LQZ_XkQ3g"], ["المحاضرة 2 - الجزء 2", "y:E4QaJPeKazo"], ["المحاضرة 2 - الجزء 3", "y:CSwQX9_hPpg"], ["المحاضرة 3", "y:PLbVXnhLhCR4E"], ["المحاضرة 4", "y:xBLM6waFT0g"], ["المحاضرة 5", "y:SSASJdR-wqE"], ["المحاضرة 6", "y:K_3n2k4xUjc"], ["المحاضرة 7", "y:PLfY_qKEXvvp0"], ["المحاضرة 8", "y:PLYT2FtXZpAQ4"], ["المحاضرة 9", "y:PLJCcB8a2ct5o"], ["المحاضرة 10", "y:PLHJ_hH9kyplg"], ["المحاضرة 11", "y:-9DXz79Ydjc"], ["المحاضرة 12", "y:PLUF5QxF8dJv0"], ["المحاضرة 13", "y:MUTc1PKprNc"]]}]}, {"n": "البرمجة الكائنية", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1zRcDRoVKMiNezGKSVHe7lkE9_Vw4Axw6"], ["المحاضرة 2", "d:1HIDUOlT9Qpb2Rd6B51X8QwDhp3HyVBVX"], ["المحاضرة 3", "d:1vbF3hTNnp6sOrm20Fq-vBrEYsdIknl1h"], ["المحاضرة 4", "d:1HHqEZyiacnPJDbsJzVTCNRjn7x1F8Ofb"], ["المحاضرة 5", "d:1DXSEm1HF4nZl7cV-NWVoisXfgD8h44cG"], ["المحاضرة 6", "d:1tDRtCfCZkKZcYxB7ZUr520zxv7R4FqKT"], ["المحاضرة 7", "d:1Famlbg7zbXP_Lmx0n3fVjUlr7WO1uNzU"], ["المحاضرة 8", ""], ["المحاضرة 9", ""], ["المحاضرة 10", "d:1zipfFbw6D0mq8MygZb6sMwVwe_SQWYJa"]]}]}, {"n": "إدارة الملفات", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1GujZssiGO87KPfj7wuX6_2piv5FZAbu5"]]}, {"n": "صوتيات", "c": [["صوتية 1", "d:1uzyWWSlC0hDApK3nhEwIDfHQBExbIHl0"]]}]}, {"n": "شبكات الحاسوب", "c": []}, {"n": "تحليل وتصميم النظم", "c": []}]};
+function render() {
+  if ($("box").open) $("box").close();
+  let node = ROOT; const path = [];
+  for (const p of location.hash.slice(1).split("-").filter(Boolean)) {
+    if (!node.c || !node.c[p] || !node.c[p].c) break;
+    node = node.c[p]; path.push(p);
+  }
+  $("course").textContent = node.n;
+  $("up").hidden = !path.length;
+  $("up").onclick = () => location.hash = path.slice(0, -1).join("-");
+  $("list").replaceChildren();
+  node.c.forEach((item, i) => {
+    const folder = !Array.isArray(item);
+    const missing = !folder && !item[1];
+    const el = document.createElement(missing ? "div" : "button");
+    if (missing) { el.className = "miss"; el.textContent = item[0] + " — لم تنزل بعد"; }
+    else {
+      el.textContent = (folder ? "📁 " : "📄 ") + (folder ? item.n : item[0]);
+      el.style.animationDelay = i * 40 + "ms";
+      el.onclick = folder ? () => location.hash = [...path, i].join("-") : () => show(item);
+    }
+    $("list").append(el);
+  });
+  if (!node.c.length) $("list").innerHTML = '<div class="miss">لم تنزل بعد</div>';
+}
+function show([title, ref]) {
+  const id = ref.slice(2), isY = ref[0] === "y", isList = id.startsWith("PL");
+  $("name").textContent = title;
+  $("player").src = isY
+    ? "https://www.youtube.com/embed/" + (isList ? "videoseries?list=" + id + "&" : id + "?") + "playsinline=1&rel=0"
+    : "https://drive.google.com/file/d/" + id + "/preview";
+  $("open").href = isY
+    ? (isList ? "https://www.youtube.com/playlist?list=" + id : "https://youtu.be/" + id)
+    : "https://drive.google.com/file/d/" + id + "/view";
+  $("open").textContent = isY ? "الانتقال إلى YouTube" : "فتح في Drive";
+  $("dl").hidden = isY;
+  if (!isY) $("dl").href = "https://drive.google.com/uc?export=download&id=" + id;
+  $("warn").hidden = location.protocol.startsWith("http");
+  $("box").showModal();
 }
 $("close").onclick = () => $("box").close();
 $("box").onclose = () => $("player").removeAttribute("src");
-$("warn").hidden = location.protocol.startsWith("http");
+addEventListener("hashchange", render);
 const setMode = dark => {
   document.documentElement.classList.toggle("dark", dark);
   $("mode").textContent = dark ? "الوضع الفاتح" : "الوضع الداكن";
@@ -95,6 +106,7 @@ const setMode = dark => {
 let saved; try { saved = localStorage.getItem("dark"); } catch {}
 setMode(saved ? saved === "1" : matchMedia("(prefers-color-scheme: dark)").matches);
 $("mode").onclick = () => setMode(!document.documentElement.classList.contains("dark"));
+render();
 </script>
 </body>
 </html>
