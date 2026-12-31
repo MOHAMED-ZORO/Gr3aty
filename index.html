@@ -158,16 +158,10 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
   ]),
   folder("البرمجة الكائنية", [
     folder("محاضرات", [
-      ["المحاضرة 1", "d:1zRcDRoVKMiNezGKSVHe7lkE9_Vw4Axw6"],
-      ["المحاضرة 2", "d:1HIDUOlT9Qpb2Rd6B51X8QwDhp3HyVBVX"],
-      ["المحاضرة 3", "d:1vbF3hTNnp6sOrm20Fq-vBrEYsdIknl1h"],
-      ["المحاضرة 4", "d:1HHqEZyiacnPJDbsJzVTCNRjn7x1F8Ofb"],
-      ["المحاضرة 5", "d:1DXSEm1HF4nZl7cV-NWVoisXfgD8h44cG"],
-      ["المحاضرة 6", "d:1tDRtCfCZkKZcYxB7ZUr520zxv7R4FqKT"],
-      ["المحاضرة 7", "d:1Famlbg7zbXP_Lmx0n3fVjUlr7WO1uNzU"],
-      ["المحاضرة 8", ""],
-      ["المحاضرة 9", ""],
-      ["المحاضرة 10", "d:1zipfFbw6D0mq8MygZb6sMwVwe_SQWYJa"]
+      ["المحاضرة 1", "d:1DtFnegqUK_gmmBQGV8FyMn2dsCOoBqVI"]
+    ]),
+    folder("فيديوهات", [
+      ["فيديو 1 - ملف RAR للتحميل", "z:1aiG5OH1Qey2pY7EF-EfeWFjEcRhcLk9C"]
     ])
   ]),
   folder("إدارة الملفات", [
@@ -239,7 +233,9 @@ function fileRow([title, ref], parent) {
   const row = make("div", "file");
   const icon = ref.startsWith("y:") ? "video" : parent.name === "صوتيات" ? "audio" : "file";
   const open = withIcon(make("button", "open", title), icon);
-  open.onclick = () => show(title, ref);
+  open.onclick = () => ref.startsWith("z:")
+    ? window.open(`https://drive.google.com/uc?export=download&id=${ref.slice(2)}`, "_blank", "noopener")
+    : show(title, ref);
 
   const mark = make("button", "seen");
   paintMark(mark, ref);
