@@ -2,110 +2,341 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>الفصل الدراسي 3 - هندسة البرمجيات</title>
 <style>
-:root{--bg:#fff;--card:#fff;--ink:#10261a;--g:#12c465;--glow:#12c46559;--line:#d3f0df;color-scheme:light}
-:root.dark{--bg:#0b120e;--card:#121d17;--ink:#e8f7ee;--g:#2ee67f;--glow:#2ee67f55;--line:#20382b;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.7;transition:background .3s,color .3s}
-header,main{max-width:900px;margin:auto;padding:20px 16px}
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:3px solid var(--g);box-shadow:0 8px 14px -10px var(--g)}
-h1{margin:0;font-size:clamp(1.3rem,5vw,2rem)}
-main{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-button,.btn{font:inherit;cursor:pointer;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:12px 16px;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s}
-button:hover,.btn:hover{border-color:var(--g);box-shadow:0 0 16px var(--glow);transform:translateY(-3px)}
-button:active,.btn:active{transform:scale(.96)}
-:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-main button{padding:20px 16px;text-align:start;border-inline-start:6px solid var(--g);animation:in .4s both}
-@keyframes in{from{opacity:0;transform:translateY(16px)}}
-dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink)}
-dialog[open]{display:flex;flex-direction:column;animation:in .3s}
-.top{display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:2px solid var(--g)}
-h2{margin:0;font-size:1.1rem}
-.stage{flex:1;min-height:0;display:flex;background:#000}
-iframe{width:100%;height:100%;border:0}
-#warn{margin:0;padding:8px 14px;text-align:center}
-.row{display:flex;gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px var(--g)}
-.row>*{flex:1}
-#open{background:var(--g);border-color:var(--g);color:#04200f;font-weight:bold}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-main button{font-weight:bold}
-.miss{padding:20px 16px;border:1.5px dashed var(--line);border-radius:14px;opacity:.65}
-nav{max-width:900px;margin:auto;padding:12px 16px 0;display:flex;gap:10px;align-items:center}
-h1{font-size:clamp(1.1rem,4.5vw,1.7rem)}
+:root { --bg:#f7fbf8; --card:#fff; --ink:#10261a; --g:#12c465; --soft:#e4f8ec; --line:#d3eadd; color-scheme:light }
+:root.dark { --bg:#0b120e; --card:#121d17; --ink:#e8f7ee; --g:#2ee67f; --soft:#173324; --line:#22392d; color-scheme:dark }
+
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Tahoma,"Segoe UI",sans-serif; line-height:1.7 }
+button, .btn { font:inherit; color:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); text-decoration:none; transition:.2s }
+button:hover, .btn:hover { border-color:var(--g); box-shadow:0 0 14px #12c46540 }
+svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+
+header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 16px; border-bottom:3px solid var(--g) }
+header h1 { flex:1 0 100%; margin:0; font-size:clamp(.75rem,3.8vw,1.25rem); white-space:nowrap }
+.layout { max-width:1300px; margin:auto; display:grid; gap:20px; padding:16px }
+aside { display:none }
+h2 { margin:0 0 12px }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)) }
+
+.folder { flex-direction:column; align-items:flex-start; padding:18px; animation:in .4s both }
+.folder svg { width:38px; height:38px; color:var(--g) }
+.file { display:flex; gap:8px; animation:in .4s both }
+.file .open { flex:1; text-align:start }
+.seen { flex:0 0 122px; justify-content:center; padding:8px 4px; font-size:.78rem; white-space:nowrap }
+.seen.on { background:var(--g); border-color:var(--g); color:#04200f }
+.miss { padding:14px; border:1.5px dashed var(--line); border-radius:12px; opacity:.6 }
+@keyframes in { from { opacity:0; transform:translateY(12px) } }
+
+.stat { padding:14px; margin-bottom:12px; background:var(--card); border:1.5px solid var(--line); border-radius:14px }
+.line { display:grid; grid-template-columns:minmax(90px,30%) 1fr 32px; gap:10px; align-items:center; padding:7px 0 }
+.line.main { font-weight:bold }
+.line.sub { font-size:.85rem }
+.total { text-align:end }
+.track { position:relative; height:8px; background:var(--soft); border-radius:8px }
+.fill { display:block; width:calc(var(--p) * 100%); height:100%; background:var(--g); border-radius:8px; transition:width .9s }
+.count { position:absolute; top:-9px; inset-inline-start:calc(var(--p) * (100% - 28px)); width:28px; height:26px; text-align:center; font-size:.8rem; font-weight:bold; line-height:24px; background:var(--card); border:2px solid var(--g); border-radius:13px; transition:inset-inline-start .9s }
+dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--bg); color:var(--ink) }
+dialog[open] { display:flex; flex-direction:column }
+.top, .actions { display:flex; gap:10px; align-items:center; padding:10px 12px }
+.actions > * { flex:1; justify-content:center }
+#name { margin:0; font-size:1.05rem }
+iframe { flex:1; width:100%; min-height:0; border:0; background:#000 }
+[hidden] { display:none !important }
+
+@media (min-width:700px) {
+  .layout { padding:24px }
+  .actions { width:min(600px,100%); margin:auto }
+}
+@media (min-width:1000px) {
+  .layout { grid-template-columns:280px 1fr }
+  aside { display:flex; flex-direction:column; gap:8px; align-self:start; position:sticky; top:16px }
+  aside button.active { background:var(--soft); border-color:var(--g) }
+}
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
 </style>
 </head>
 <body>
-<header><h1 id="course"></h1><button id="mode">الوضع الداكن</button></header>
-<nav><button id="up">رجوع</button></nav>
-<main id="list"></main>
+
+<header>
+  <h1>الفصل الدراسي 3 - هندسة البرمجيات</h1>
+  <button id="statsBtn">الإحصائيات</button>
+  <button id="mode">الوضع الداكن</button>
+</header>
+
+<div class="layout">
+  <aside id="side"></aside>
+  <main>
+    <button id="back">رجوع</button>
+    <h2 id="heading"></h2>
+    <div id="content"></div>
+  </main>
+</div>
+
 <dialog id="box">
   <div class="top"><button id="close">رجوع</button><h2 id="name"></h2></div>
-  <p id="warn" hidden>العرض المباشر يعمل بعد نشر الصفحة. للمشاهدة الآن استخدم زر الفتح في الأسفل.</p>
-  <div class="stage"><iframe id="player" title="عرض المحاضرة" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <div class="row">
-    <a class="btn" id="open" target="_blank" rel="noopener">الانتقال إلى YouTube</a>
-    <a class="btn" id="dl" target="_blank" rel="noopener">تحميل المحاضرة</a>
+  <iframe id="player" title="عرض المحاضرة" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+  <div class="actions">
+    <a class="btn" id="external" target="_blank" rel="noopener"></a>
+    <a class="btn" id="download" target="_blank" rel="noopener">تحميل</a>
   </div>
 </dialog>
+
 <script>
+const folder = (name, items) => ({ name, items });
+
+const ROOT =
+folder("الفصل الدراسي 3 - هندسة البرمجيات", [
+  folder("مبادئ هندسة البرمجيات", [
+    folder("محاضرات", [
+      ["المحاضرة 1", "d:1VfkxtGTuXXpiGJEJieqhQSMnW1XqSPmg"],
+      ["المحاضرة 2", "d:1wvaV1kHrCpa7uc023D9pZTqxpyLT5HBH"],
+      ["المحاضرة 3", "d:1H3BQjPbVlu1F9EQMwNSsYzhM0aNQ7VxQ"],
+      ["المحاضرة 4", "d:1CK58rzI8EpGZJE-5sq3L23k4-RoAsrG7"],
+      ["المحاضرة 5 - الجزء 1", "d:1CqhU4pDdM18WoOt399yK4fGTwgYewjyh"],
+      ["المحاضرة 5 - الجزء 2", "d:1rLJQgaOpzqBVrH7WG6iMENbRuplHg4Zo"],
+      ["المحاضرة 6 - الجزء 1", ""],
+      ["المحاضرة 6 - الجزء 2", "d:1ka5ze5sOgO7B_XvYVXdYyZYBdNpO58u8"],
+      ["المحاضرة 7 - الجزء 1", ""],
+      ["المحاضرة 7 - الجزء 2", "d:1iXrHgkOku188MnouDRnCKlbw_3E8wp8c"],
+      ["المحاضرة 8", "d:1TD2eiGHmLYphZSiTL6kMHQulpGjZqrX1"],
+      ["المحاضرة 9 - الجزء 1", ""],
+      ["المحاضرة 9 - الجزء 2", "d:15V0kQqAv2bJkvUgBABzjPQ-q5HeClI_2"]
+    ]),
+    folder("لابات", [
+      ["لاب 1", "d:105C9GD4xo31plwJYV7xHrh7HGRav71uf"],
+      ["لاب 2", "d:1kcGqDRTaCis6RQ4PkSkMkLItsUN2jNJq"],
+      ["لاب 3", "d:1g-p-T4GRvh2UZGrP3nc5FEv45-weaTo2"],
+      ["لاب 4", "d:1jysAPcJSEN_VHLgTqb5qvJIATZ7Xq5hc"],
+      ["لاب 5", "d:1GkOXPaC65h3EtOru1keOnXtEJIm6kwOf"],
+      ["لاب 6", "d:1G_j5XosfXjyuqpfUynEPuyz8hjP5W-IH"],
+      ["لاب 7", "d:1HPJSKoYMpyJn8BdkEePAJsnz2kFadDLH"],
+      ["لاب 8+9", "d:17KlCCAMUV2XqJCx3Gp7iafZCLHT8HPCZ"],
+      ["شرح خاص بلاب 8+9", "d:1c0ZNEw8FjHGlatuSeKKBhIeCbQ7OYn6m"]
+    ])
+  ]),
+  folder("الجبر والهندسة التحليلية", [
+    folder("محاضرات", [
+      ["المحاضرة 1", "d:11PupZRYCilbVeVid6XaN0CWo_OWMw6T1"],
+      ["المحاضرة 2", "d:1aPxWqSE1XlLIW9T5PZoGXT3JjIpn-E7z"],
+      ["المحاضرة 3", "d:1ivBMdA6eYmkGyFRczt57g_uqroVya9pz"]
+    ]),
+    folder("فيديوهات", [
+      ["المحاضرة 1", "y:BWlCe99QfoM"],
+      ["المحاضرة 2 - الجزء 1", "y:O-LQZ_XkQ3g"],
+      ["المحاضرة 2 - الجزء 2", "y:E4QaJPeKazo"],
+      ["المحاضرة 2 - الجزء 3", "y:CSwQX9_hPpg"],
+      ["المحاضرة 3", "y:PLbVXnhLhCR4E"],
+      ["المحاضرة 4", "y:xBLM6waFT0g"],
+      ["المحاضرة 5", "y:SSASJdR-wqE"],
+      ["المحاضرة 6", "y:K_3n2k4xUjc"],
+      ["المحاضرة 7", "y:PLfY_qKEXvvp0"],
+      ["المحاضرة 8", "y:PLYT2FtXZpAQ4"],
+      ["المحاضرة 9", "y:PLJCcB8a2ct5o"],
+      ["المحاضرة 10", "y:PLHJ_hH9kyplg"],
+      ["المحاضرة 11", "y:-9DXz79Ydjc"],
+      ["المحاضرة 12", "y:PLUF5QxF8dJv0"],
+      ["المحاضرة 13", "y:MUTc1PKprNc"]
+    ])
+  ]),
+  folder("البرمجة الكائنية", [
+    folder("محاضرات", [
+      ["المحاضرة 1", "d:1zRcDRoVKMiNezGKSVHe7lkE9_Vw4Axw6"],
+      ["المحاضرة 2", "d:1HIDUOlT9Qpb2Rd6B51X8QwDhp3HyVBVX"],
+      ["المحاضرة 3", "d:1vbF3hTNnp6sOrm20Fq-vBrEYsdIknl1h"],
+      ["المحاضرة 4", "d:1HHqEZyiacnPJDbsJzVTCNRjn7x1F8Ofb"],
+      ["المحاضرة 5", "d:1DXSEm1HF4nZl7cV-NWVoisXfgD8h44cG"],
+      ["المحاضرة 6", "d:1tDRtCfCZkKZcYxB7ZUr520zxv7R4FqKT"],
+      ["المحاضرة 7", "d:1Famlbg7zbXP_Lmx0n3fVjUlr7WO1uNzU"],
+      ["المحاضرة 8", ""],
+      ["المحاضرة 9", ""],
+      ["المحاضرة 10", "d:1zipfFbw6D0mq8MygZb6sMwVwe_SQWYJa"]
+    ])
+  ]),
+  folder("إدارة الملفات", [
+    folder("محاضرات", [
+      ["المحاضرة 1", "d:1GujZssiGO87KPfj7wuX6_2piv5FZAbu5"]
+    ]),
+    folder("صوتيات", [
+      ["صوتية 1", "d:1uzyWWSlC0hDApK3nhEwIDfHQBExbIHl0"]
+    ])
+  ]),
+  folder("شبكات الحاسوب", []),
+  folder("تحليل وتصميم النظم", [])
+]);
+
 const $ = id => document.getElementById(id);
-// المجلد: {n: الاسم, c: المحتويات}  |  الملف: [الاسم, "d:معرف Drive" أو "y:معرف YouTube" أو "" إذا لم ينزل]
-const ROOT = {"n": "الفصل الدراسي 3 - هندسة البرمجيات", "c": [{"n": "مبادئ هندسة البرمجيات", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1VfkxtGTuXXpiGJEJieqhQSMnW1XqSPmg"], ["المحاضرة 2", "d:1wvaV1kHrCpa7uc023D9pZTqxpyLT5HBH"], ["المحاضرة 3", "d:1H3BQjPbVlu1F9EQMwNSsYzhM0aNQ7VxQ"], ["المحاضرة 4", "d:1CK58rzI8EpGZJE-5sq3L23k4-RoAsrG7"], ["المحاضرة 5 - الجزء 1", "d:1CqhU4pDdM18WoOt399yK4fGTwgYewjyh"], ["المحاضرة 5 - الجزء 2", "d:1rLJQgaOpzqBVrH7WG6iMENbRuplHg4Zo"], ["المحاضرة 6 - الجزء 1", ""], ["المحاضرة 6 - الجزء 2", "d:1ka5ze5sOgO7B_XvYVXdYyZYBdNpO58u8"], ["المحاضرة 7 - الجزء 1", ""], ["المحاضرة 7 - الجزء 2", "d:1iXrHgkOku188MnouDRnCKlbw_3E8wp8c"], ["المحاضرة 8", "d:1TD2eiGHmLYphZSiTL6kMHQulpGjZqrX1"], ["المحاضرة 9 - الجزء 1", ""], ["المحاضرة 9 - الجزء 2", "d:15V0kQqAv2bJkvUgBABzjPQ-q5HeClI_2"]]}, {"n": "لابات", "c": [["لاب 1", "d:105C9GD4xo31plwJYV7xHrh7HGRav71uf"], ["لاب 2", "d:1kcGqDRTaCis6RQ4PkSkMkLItsUN2jNJq"], ["لاب 3", "d:1g-p-T4GRvh2UZGrP3nc5FEv45-weaTo2"], ["لاب 4", "d:1jysAPcJSEN_VHLgTqb5qvJIATZ7Xq5hc"], ["لاب 5", "d:1GkOXPaC65h3EtOru1keOnXtEJIm6kwOf"], ["لاب 6", "d:1G_j5XosfXjyuqpfUynEPuyz8hjP5W-IH"], ["لاب 7", "d:1HPJSKoYMpyJn8BdkEePAJsnz2kFadDLH"], ["لاب 8+9", "d:17KlCCAMUV2XqJCx3Gp7iafZCLHT8HPCZ"], ["شرح خاص بلاب 8+9", "d:1c0ZNEw8FjHGlatuSeKKBhIeCbQ7OYn6m"]]}]}, {"n": "الجبر والهندسة التحليلية", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:11PupZRYCilbVeVid6XaN0CWo_OWMw6T1"], ["المحاضرة 2", "d:1aPxWqSE1XlLIW9T5PZoGXT3JjIpn-E7z"], ["المحاضرة 3", "d:1ivBMdA6eYmkGyFRczt57g_uqroVya9pz"]]}, {"n": "فيديوهات", "c": [["المحاضرة 1", "y:BWlCe99QfoM"], ["المحاضرة 2 - الجزء 1", "y:O-LQZ_XkQ3g"], ["المحاضرة 2 - الجزء 2", "y:E4QaJPeKazo"], ["المحاضرة 2 - الجزء 3", "y:CSwQX9_hPpg"], ["المحاضرة 3", "y:PLbVXnhLhCR4E"], ["المحاضرة 4", "y:xBLM6waFT0g"], ["المحاضرة 5", "y:SSASJdR-wqE"], ["المحاضرة 6", "y:K_3n2k4xUjc"], ["المحاضرة 7", "y:PLfY_qKEXvvp0"], ["المحاضرة 8", "y:PLYT2FtXZpAQ4"], ["المحاضرة 9", "y:PLJCcB8a2ct5o"], ["المحاضرة 10", "y:PLHJ_hH9kyplg"], ["المحاضرة 11", "y:-9DXz79Ydjc"], ["المحاضرة 12", "y:PLUF5QxF8dJv0"], ["المحاضرة 13", "y:MUTc1PKprNc"]]}]}, {"n": "البرمجة الكائنية", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1zRcDRoVKMiNezGKSVHe7lkE9_Vw4Axw6"], ["المحاضرة 2", "d:1HIDUOlT9Qpb2Rd6B51X8QwDhp3HyVBVX"], ["المحاضرة 3", "d:1vbF3hTNnp6sOrm20Fq-vBrEYsdIknl1h"], ["المحاضرة 4", "d:1HHqEZyiacnPJDbsJzVTCNRjn7x1F8Ofb"], ["المحاضرة 5", "d:1DXSEm1HF4nZl7cV-NWVoisXfgD8h44cG"], ["المحاضرة 6", "d:1tDRtCfCZkKZcYxB7ZUr520zxv7R4FqKT"], ["المحاضرة 7", "d:1Famlbg7zbXP_Lmx0n3fVjUlr7WO1uNzU"], ["المحاضرة 8", ""], ["المحاضرة 9", ""], ["المحاضرة 10", "d:1zipfFbw6D0mq8MygZb6sMwVwe_SQWYJa"]]}]}, {"n": "إدارة الملفات", "c": [{"n": "محاضرات", "c": [["المحاضرة 1", "d:1GujZssiGO87KPfj7wuX6_2piv5FZAbu5"]]}, {"n": "صوتيات", "c": [["صوتية 1", "d:1uzyWWSlC0hDApK3nhEwIDfHQBExbIHl0"]]}]}, {"n": "شبكات الحاسوب", "c": []}, {"n": "تحليل وتصميم النظم", "c": []}]};
-function render() {
-  if ($("box").open) $("box").close();
-  let node = ROOT; const path = [];
-  for (const p of location.hash.slice(1).split("-").filter(Boolean)) {
-    if (!node.c || !node.c[p] || !node.c[p].c) break;
-    node = node.c[p]; path.push(p);
-  }
-  $("course").textContent = node.n;
-  $("up").hidden = !path.length;
-  $("up").onclick = () => location.hash = path.slice(0, -1).join("-");
-  $("list").replaceChildren();
-  node.c.forEach((item, i) => {
-    const folder = !Array.isArray(item);
-    const missing = !folder && !item[1];
-    const el = document.createElement(missing ? "div" : "button");
-    if (missing) { el.className = "miss"; el.textContent = item[0] + " — لم تنزل بعد"; }
-    else {
-      el.textContent = (folder ? "📁 " : "📄 ") + (folder ? item.n : item[0]);
-      el.style.animationDelay = i * 40 + "ms";
-      el.onclick = folder ? () => location.hash = [...path, i].join("-") : () => show(item);
-    }
-    $("list").append(el);
-  });
-  if (!node.c.length) $("list").innerHTML = '<div class="miss">لم تنزل بعد</div>';
+
+const ICONS = {
+  folder: "M3 6h6l2 2h10v11H3z",
+  video:  "M3 5h18v14H3zM10 9l5 3-5 3z",
+  file:   "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
+  audio:  "M9 18V5l10-2v13M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0M19 16a3 2 0 1 1-6 0 3 2 0 1 1 6 0"
+};
+
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text) el.textContent = text;
+  return el;
 }
-function show([title, ref]) {
-  const id = ref.slice(2), isY = ref[0] === "y", isList = id.startsWith("PL");
+
+function withIcon(el, icon) {
+  el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>`);
+  return el;
+}
+
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem("seen")) || []); } catch {}
+
+function toggleSeen(ref) {
+  seen.has(ref) ? seen.delete(ref) : seen.add(ref);
+  try { localStorage.setItem("seen", JSON.stringify([...seen])); } catch {}
+}
+
+function paintMark(button, ref) {
+  const done = seen.has(ref);
+  button.classList.toggle("on", done);
+  button.textContent = done ? "✓ تمت المشاهدة" : "○ تمت المشاهدة";
+  button.setAttribute("aria-pressed", done);
+}
+
+function allFiles(node) {
+  if (Array.isArray(node)) return node[1] ? [node] : [];
+  return node.items.flatMap(allFiles);
+}
+
+const go = hash => location.hash = hash;
+
+function fileRow([title, ref], parent) {
+  if (!ref) return make("div", "miss", `${title} — لم تنزل بعد`);
+
+  const row = make("div", "file");
+  const icon = ref.startsWith("y:") ? "video" : parent.name === "صوتيات" ? "audio" : "file";
+  const open = withIcon(make("button", "open", title), icon);
+  open.onclick = () => show(title, ref);
+
+  const mark = make("button", "seen");
+  paintMark(mark, ref);
+  mark.onclick = () => {
+    toggleSeen(ref);
+    paintMark(mark, ref);
+  };
+
+  row.append(open, mark);
+  return row;
+}
+
+function progress(label, files, type) {
+  const done = files.filter(f => seen.has(f[1])).length;
+  const line = make("div", `line ${type}`);
+  const track = make("div", "track");
+  const fill = make("i", "fill");
+  const count = make("span", "count", String(done));
+
+  track.append(fill, count);
+  track.style.setProperty("--p", 0);
+  line.append(make("span", "", label), track, make("span", "total", String(files.length)));
+
+  setTimeout(() => track.style.setProperty("--p", files.length ? done / files.length : 0), 50);
+  return line;
+}
+
+function statCard(name, node) {
+  const card = make("div", "stat");
+  card.append(progress(name, allFiles(node), "main"));
+  return card;
+}
+
+function renderStats() {
+  $("heading").textContent = "الإحصائيات";
+  $("content").className = "";
+  $("content").append(statCard("المجموع", ROOT));
+
+  for (const subject of ROOT.items) {
+    const card = statCard(subject.name, subject);
+    for (const part of subject.items) {
+      card.append(progress(part.name, allFiles(part), "sub"));
+    }
+    $("content").append(card);
+  }
+}
+
+function renderFolder(path) {
+  let node = ROOT;
+  for (const i of path) node = node.items[i] || node;
+
+  $("heading").textContent = path.length ? node.name : "المواد";
+  $("content").className = "grid";
+
+  node.items.forEach((item, i) => {
+    let el;
+    if (Array.isArray(item)) {
+      el = fileRow(item, node);
+    } else {
+      el = withIcon(make("button", "folder"), "folder");
+      el.append(make("b", "", item.name), make("small", "", `${allFiles(item).length} ملف`));
+      el.onclick = () => go([...path, i].join("-"));
+    }
+    el.style.animationDelay = i * 30 + "ms";
+    $("content").append(el);
+  });
+
+  if (!node.items.length) $("content").append(make("div", "miss", "لم تنزل بعد"));
+}
+
+function render() {
+  const hash = location.hash.slice(1);
+  const path = hash && hash !== "stats" ? hash.split("-").map(Number) : [];
+
+  $("content").replaceChildren();
+  $("back").hidden = !hash;
+  $("back").onclick = () => go(path.slice(0, -1).join("-"));
+  hash === "stats" ? renderStats() : renderFolder(path);
+
+  // القائمة الجانبية
+  $("side").replaceChildren(...ROOT.items.map((subject, i) => {
+    const link = withIcon(make("button", path[0] === i ? "active" : "", subject.name), "folder");
+    link.onclick = () => go(String(i));
+    return link;
+  }));
+}
+
+function show(title, ref) {
+  const id = ref.slice(2);
+  const isYouTube = ref.startsWith("y:");
+  const isList = isYouTube && id.startsWith("PL");
+  const drive = `https://drive.google.com/file/d/${id}`;
+
   $("name").textContent = title;
-  $("player").src = isY
-    ? "https://www.youtube.com/embed/" + (isList ? "videoseries?list=" + id + "&" : id + "?") + "playsinline=1&rel=0"
-    : "https://drive.google.com/file/d/" + id + "/preview";
-  $("open").href = isY
-    ? (isList ? "https://www.youtube.com/playlist?list=" + id : "https://youtu.be/" + id)
-    : "https://drive.google.com/file/d/" + id + "/view";
-  $("open").textContent = isY ? "الانتقال إلى YouTube" : "فتح في Drive";
-  $("dl").hidden = isY;
-  if (!isY) $("dl").href = "https://drive.google.com/uc?export=download&id=" + id;
-  $("warn").hidden = location.protocol.startsWith("http");
+  $("player").src = !isYouTube ? `${drive}/preview`
+    : `https://www.youtube.com/embed/${isList ? "videoseries?list=" + id : id}`;
+  $("external").href = !isYouTube ? `${drive}/view`
+    : isList ? `https://www.youtube.com/playlist?list=${id}` : `https://youtu.be/${id}`;
+  $("external").textContent = isYouTube ? "الانتقال إلى YouTube" : "فتح في Drive";
+  $("download").hidden = isYouTube;
+  if (!isYouTube) $("download").href = `https://drive.google.com/uc?export=download&id=${id}`;
   $("box").showModal();
 }
-$("close").onclick = () => $("box").close();
-$("box").onclose = () => $("player").removeAttribute("src");
-addEventListener("hashchange", render);
-const setMode = dark => {
+
+function setMode(dark) {
   document.documentElement.classList.toggle("dark", dark);
   $("mode").textContent = dark ? "الوضع الفاتح" : "الوضع الداكن";
   try { localStorage.setItem("dark", dark ? "1" : "0"); } catch {}
-};
-let saved; try { saved = localStorage.getItem("dark"); } catch {}
+}
+
+let saved;
+try { saved = localStorage.getItem("dark"); } catch {}
 setMode(saved ? saved === "1" : matchMedia("(prefers-color-scheme: dark)").matches);
+
 $("mode").onclick = () => setMode(!document.documentElement.classList.contains("dark"));
+$("statsBtn").onclick = () => go("stats");
+$("close").onclick = () => $("box").close();
+$("box").onclose = () => $("player").removeAttribute("src");
+addEventListener("hashchange", () => { $("box").close(); render(); });
 render();
 </script>
 </body>
