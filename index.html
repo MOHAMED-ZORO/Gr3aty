@@ -91,6 +91,20 @@ const folder = (name, items) => ({ name, items });
 const ROOT =
 folder("الفصل الدراسي 3 - هندسة البرمجيات", [
   folder("مبادئ هندسة البرمجيات", [
+    folder("فيديوهات", [
+      ["مرجع الفيديوهات", "l:https://drive.google.com/file/d/1QRahjAXGDqwNc00U0m32SwKJgwr0G9SM/view"],
+      ["المحاضرة 1", "y:Kbt0cfPxTO8"],
+      ["المحاضرة 2", "y:Gac0cwwXxhY"],
+      ["المحاضرة 3", "y:Ux2ABZlHCzU"],
+      ["المحاضرة 4", "y:RggXmV7nEiQ"],
+      ["المحاضرة 5", "y:_dRxNYwQjKk"],
+      ["المحاضرة 6", "y:ojrXiSgWv3U"],
+      ["المحاضرة 7", "y:J7oXE5B-FB8"],
+      ["المحاضرة 8", "y:CJsKKKpschc"],
+      ["المحاضرة 9", "y:xLqjMexlPTk"],
+      ["المحاضرة 10", "y:Z4Qo0mLios4"],
+      ["المحاضرة 11", "y:h9UxP1mN7z8"]
+    ]),
     folder("محاضرات", [
       ["المحاضرة 1", "d:1VfkxtGTuXXpiGJEJieqhQSMnW1XqSPmg"],
       ["المحاضرة 2", "d:1wvaV1kHrCpa7uc023D9pZTqxpyLT5HBH"],
@@ -205,7 +219,7 @@ function paintMark(button, ref) {
 }
 
 function allFiles(node) {
-  if (Array.isArray(node)) return node[1] ? [node] : [];
+  if (Array.isArray(node)) return node[1] && !node[1].startsWith("l:") ? [node] : [];
   return node.items.flatMap(allFiles);
 }
 
@@ -213,6 +227,14 @@ const go = hash => location.hash = hash;
 
 function fileRow([title, ref], parent) {
   if (!ref) return make("div", "miss", `${title} — لم تنزل بعد`);
+
+  if (ref.startsWith("l:")) {
+    const link = withIcon(make("a", "btn", title), "file");
+    link.href = ref.slice(2);
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }
 
   const row = make("div", "file");
   const icon = ref.startsWith("y:") ? "video" : parent.name === "صوتيات" ? "audio" : "file";
@@ -258,7 +280,7 @@ function renderStats() {
 
   for (const subject of ROOT.items) {
     const card = statCard(subject.name, subject);
-    for (const part of subject.items) {
+    for (const part of subject.items.filter(item => !Array.isArray(item))) {
       card.append(progress(part.name, allFiles(part), "sub"));
     }
     $("content").append(card);
