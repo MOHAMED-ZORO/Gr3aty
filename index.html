@@ -7,78 +7,137 @@
 <title>الفصل الدراسي 3 - هندسة البرمجيات</title>
 <style>
 :root { --bg:#f7fbf8; --card:#fff; --ink:#10261a; --g:#12c465; --soft:#e4f8ec; --line:#d3eadd; color-scheme:light }
+
 :root.dark { --bg:#0b120e; --card:#121d17; --ink:#e8f7ee; --g:#2ee67f; --soft:#173324; --line:#22392d; color-scheme:dark }
 
 * { box-sizing:border-box }
+
 body { margin:0; background:var(--bg); color:var(--ink); font-family:Tahoma,"Segoe UI",sans-serif; line-height:1.7 }
+
 button, .btn { font:inherit; color:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); text-decoration:none; transition:.2s }
+
 button:hover, .btn:hover { border-color:var(--g); box-shadow:0 0 14px #12c46540 }
+
 svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 
 header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 16px; border-bottom:3px solid var(--g) }
+
 header h1 { flex:1 0 100%; margin:0; font-size:clamp(.75rem,3.8vw,1.25rem); white-space:nowrap }
+
 .layout { max-width:1300px; margin:auto; display:grid; gap:20px; padding:16px }
+
 aside { display:none }
+
 h2 { margin:0 0 12px }
+
 .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)) }
 
 .folder { flex-direction:column; align-items:flex-start; padding:18px; animation:in .4s both }
+
 .folder svg { width:38px; height:38px; color:var(--g) }
+
 .file { display:flex; gap:8px; animation:in .4s both }
+
 .file .open { flex:1; text-align:start }
+
 .seen { flex:0 0 122px; justify-content:center; padding:8px 4px; font-size:.78rem; white-space:nowrap }
+
 .seen.on { background:var(--g); border-color:var(--g); color:#04200f }
+
 .miss { padding:14px; border:1.5px dashed var(--line); border-radius:12px; opacity:.6 }
+
 @keyframes in { from { opacity:0; transform:translateY(12px) } }
 
 .stat { padding:14px; margin-bottom:12px; background:var(--card); border:1.5px solid var(--line); border-radius:14px }
+
 .line { display:grid; grid-template-columns:minmax(90px,30%) 1fr 32px; gap:10px; align-items:center; padding:7px 0 }
+
 .line.main { font-weight:bold }
+
 .line.sub { font-size:.85rem }
+
 .total { text-align:end }
+
 .track { position:relative; height:8px; background:var(--soft); border-radius:8px }
+
 .fill { display:block; width:calc(var(--p) * 100%); height:100%; background:var(--g); border-radius:8px; transition:width .9s }
+
 .count { position:absolute; top:-9px; inset-inline-start:calc(var(--p) * (100% - 28px)); width:28px; height:26px; text-align:center; font-size:.8rem; font-weight:bold; line-height:24px; background:var(--card); border:2px solid var(--g); border-radius:13px; transition:inset-inline-start .9s }
+
 dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:var(--bg); color:var(--ink) }
+
 dialog[open] { display:flex; flex-direction:column }
+
 .top, .actions { display:flex; gap:10px; align-items:center; padding:10px 12px }
+
 .actions > * { flex:1; justify-content:center }
+
 #name { margin:0; font-size:1.05rem }
+
 iframe { flex:1; width:100%; min-height:0; border:0; background:#000 }
+
 [hidden] { display:none !important }
 
 @media (min-width:700px) {
   .layout { padding:24px }
+
   .actions { width:min(600px,100%); margin:auto }
 }
+
 @media (min-width:1000px) {
   .layout { grid-template-columns:280px 1fr }
+
   aside { display:flex; flex-direction:column; gap:8px; align-self:start; position:sticky; top:16px }
+
   aside button.active { background:var(--soft); border-color:var(--g) }
 }
+
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+
 header h1 { order:2 }
+
 #newsBtn { margin-inline-start:auto; position:relative; padding:4px 12px; font-size:.85rem }
+
 #newsBtn.off { display:none }
+
 #hint { display:none; margin-inline-start:auto; font-size:.7rem; opacity:.65 }
+
 #newsBtn.off + #hint { display:flex; align-items:center; justify-content:flex-end; gap:6px }
+
 #hint b { flex:none; width:16px; height:16px; line-height:15px; text-align:center; border:1.5px solid var(--g); border-radius:50%; color:var(--g) }
+
 #newsBtn::after { content:""; position:absolute; top:-4px; left:-4px; width:11px; height:11px; border-radius:50%; background:#e5383b }
+
 #mode, #statsBtn { width:36px; height:36px; flex:none; padding:0; justify-content:center; border-radius:50% }
+
 #mode svg, #statsBtn svg { width:18px; height:18px }
+
 #newsBox { width:fit-content; min-width:240px; max-width:min(420px,92%); height:fit-content; max-height:80dvh; margin:auto; padding:14px 18px; border:2px solid var(--g); border-radius:16px; overflow:auto }
+
 #newsBox::backdrop { background:#0008 }
+
 #newsBox h2 { margin:0; font-size:1.05rem }
+
 #newsBox ul { margin:10px 0; padding-inline-start:18px }
+
 #newsBox li { margin-bottom:6px }
+
 #newsBox button { align-self:center; padding:6px 20px }
+
 #newsBox small { display:block; opacity:.7 }
+
 body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+
 * { -webkit-tap-highlight-color:transparent }
+
 :focus:not(:focus-visible) { outline:none }
+
 body.inside header { display:none }
+
 body.inside #heading { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-bottom:6px; border-bottom:3px solid var(--g) }
+
 main { min-width:0 }
+
 #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); padding:8px 18px; white-space:nowrap; font-size:.85rem; background:var(--ink); color:var(--bg); border-radius:20px }
 </style>
 </head>
@@ -165,6 +224,7 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
       ["شرح خاص بلاب 8+9", "d:1c0ZNEw8FjHGlatuSeKKBhIeCbQ7OYn6m"]
     ])
   ]),
+
   folder("الجبر والهندسة التحليلية", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:11PupZRYCilbVeVid6XaN0CWo_OWMw6T1"],
@@ -189,6 +249,7 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
       ["المحاضرة 13", "y:MUTc1PKprNc"]
     ])
   ]),
+
   folder("البرمجة الكائنية", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:1DtFnegqUK_gmmBQGV8FyMn2dsCOoBqVI"]
@@ -197,6 +258,7 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
       ["فيديو 1 - ملف RAR للتحميل", "z:1aiG5OH1Qey2pY7EF-EfeWFjEcRhcLk9C"]
     ])
   ]),
+
   folder("إدارة الملفات", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:1GujZssiGO87KPfj7wuX6_2piv5FZAbu5"]
@@ -205,20 +267,22 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
       ["صوتية 1", "d:1uzyWWSlC0hDApK3nhEwIDfHQBExbIHl0"]
     ])
   ]),
+
   folder("شبكات الحاسوب", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:1xX93JDDCyIycM1Ap2EB1y2E-EdkvfdhN"],
       ["المحاضرة 2", "d:17FB0EjQtc-aqX84CsyczbkxBHtk0bANw"],
-      ["المحاضرة 3", ""],
-      ["المحاضرة 4", ""],
-      ["المحاضرة 5", ""],
-      ["المحاضرة 6", ""],
-      ["المحاضرة 7", ""],
-      ["المحاضرة 8", ""],
-      ["المحاضرة 9", ""],
+      ["المحاضرة 3", "d:16KWp75BXAgBO6rkwaw0RieTUMNc5dZd8"],
+      ["المحاضرة 4", "d:1hkbdirZD_Ki0mw0RPbV7vINEtLva9aCA"],
+      ["المحاضرة 5", "d:1LWfusXlHfKDP_EsM8dmPC3NxzTRsGFA9"],
+      ["المحاضرة 6", "d:1T2RLCNAd-UNUVUSzMMkz87huoy4LrW8b"],
+      ["المحاضرة 7", "d:1bn29n-gk2s2c-Hb_opmVuFDoOfvItC-7"],
+      ["المحاضرة 8", "d:1wdQ_LmFveRHmmnsrCaU6iAU79ByK3ZQL"],
+      ["المحاضرة 9", "d:14EOIth2UBgtgj_J6WsTicocup563_EJ4"],
       ["المحاضرة 10", "d:1WktmeX3g0B4Z8HCBFKMJiIt8eEvf4PMc"]
     ])
   ]),
+
   folder("تحليل وتصميم النظم", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:1wSgXM7r7Kc-fILkmPUstsrRhzCZn9PJd"],
@@ -228,6 +292,13 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
 ]);
 
 const NEW_FILES = [
+  "d:16KWp75BXAgBO6rkwaw0RieTUMNc5dZd8",
+  "d:1hkbdirZD_Ki0mw0RPbV7vINEtLva9aCA",
+  "d:1LWfusXlHfKDP_EsM8dmPC3NxzTRsGFA9",
+  "d:1T2RLCNAd-UNUVUSzMMkz87huoy4LrW8b",
+  "d:1bn29n-gk2s2c-Hb_opmVuFDoOfvItC-7",
+  "d:1wdQ_LmFveRHmmnsrCaU6iAU79ByK3ZQL",
+  "d:14EOIth2UBgtgj_J6WsTicocup563_EJ4",
   "d:1wSgXM7r7Kc-fILkmPUstsrRhzCZn9PJd",
   "d:1nvln9iGDhX5GiU3pcmudhM_l3hO5ZEkG"
 ];
@@ -235,187 +306,178 @@ const NEW_FILES = [
 const $ = id => document.getElementById(id);
 
 const ICONS = {
-  chart:  "M4 20V10M10 20V4M16 20v-7M3 20h18",
-  sun:    "M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5",
-  moon:   "M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z",
+  sun: "M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5",
+  moon: "M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z",
+  chart: "M4 20V10M10 20V4M16 20v-7M3 20h18",
   folder: "M3 6h6l2 2h10v11H3z",
-  video:  "M3 5h18v14H3zM10 9l5 3-5 3z",
-  file:   "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
-  audio:  "M9 18V5l10-2v13M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0M19 16a3 2 0 1 1-6 0 3 2 0 1 1 6 0"
+  video: "M3 5h18v14H3zM10 9l5 3-5 3z",
+  file: "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
+  audio: "M9 18V5l10-2v13M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0M19 16a3 2 0 1 1-6 0 3 2 0 1 1 6 0"
 };
 
-function make(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text) el.textContent = text;
-  return el;
-}
+const storage = {
+  read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  },
 
-function withIcon(el, icon) {
-  el.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>`);
-  return el;
-}
-
-let seen = new Set();
-try { seen = new Set(JSON.parse(localStorage.getItem("seen")) || []); } catch {}
-
-function toggleSeen(ref) {
-  seen.has(ref) ? seen.delete(ref) : seen.add(ref);
-  try { localStorage.setItem("seen", JSON.stringify([...seen])); } catch {}
-}
-
-function paintMark(button, ref) {
-  const done = seen.has(ref);
-  button.classList.toggle("on", done);
-  button.textContent = done ? "✓ تمت المشاهدة" : "○ تمت المشاهدة";
-  button.setAttribute("aria-pressed", done);
-}
-
-function allFiles(node) {
-  if (Array.isArray(node)) return node[1] && !node[1].startsWith("l:") ? [node] : [];
-  return node.items.flatMap(allFiles);
-}
-
-let route = location.hash.slice(1);
-let exitTimer;
-
-function stay() {
-  $("toast").hidden = true;
-  try { history.pushState({ depth: 0, guard: true }, ""); } catch {}
-}
-
-function armExit() {
-  const state = history.state;
-  if (state?.depth !== 0 || state.guard) return;
-  try {
-    history.replaceState({ depth: -1 }, "");
-    history.pushState({ depth: 0, guard: true }, "");
-  } catch {}
-}
-
-function go(hash) {
-  const parts = hash ? hash.split("-") : [];
-  if (history.state?.depth === -1) {
-    clearTimeout(exitTimer);
-    stay();
+  write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   }
-  const depth = history.state?.depth || 0;
+};
 
-  const build = () => {
-    parts.forEach((part, i) => {
-      try {
-        history.pushState({ depth: i + 1 }, "", "#" + parts.slice(0, i + 1).join("-"));
-      } catch {}
-    });
-    route = hash;
-    render();
+const files = {
+  id: ref => ref.slice(2),
+
+  isAvailable: ([, ref]) => ref !== "",
+  isReference: ([, ref]) => ref.startsWith("l:"),
+
+  isCourseFile: file => files.isAvailable(file) && !files.isReference(file),
+
+  list(node) {
+    return Array.isArray(node) ? [node] : node.items.flatMap(files.list);
+  },
+
+  courseFiles: node => files.list(node).filter(files.isCourseFile),
+
+  driveUrl: (ref, page) => `https://drive.google.com/file/d/${files.id(ref)}/${page}`,
+  downloadUrl: ref => `https://drive.google.com/uc?export=download&id=${files.id(ref)}`
+};
+
+const seen = new Set(storage.read("seen", []));
+
+function make(tag, className = "", text = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function withIcon(element, icon) {
+  element.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>`);
+  return element;
+}
+
+function externalLink(title, url) {
+  const link = withIcon(make("a", "btn", title), "file");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  return link;
+}
+
+function seenButton(ref) {
+  const button = make("button", "seen");
+  const paint = () => {
+    const done = seen.has(ref);
+    button.classList.toggle("on", done);
+    button.textContent = done ? "✓ تمت المشاهدة" : "○ تمت المشاهدة";
+    button.setAttribute("aria-pressed", done);
   };
-
-  if (!depth) return build();
-  addEventListener("popstate", build, { once: true });
-  history.go(-depth);
+  button.onclick = () => {
+    seen.has(ref) ? seen.delete(ref) : seen.add(ref);
+    storage.write("seen", [...seen]);
+    paint();
+  };
+  paint();
+  return button;
 }
 
-function fileRow([title, ref], parent) {
-  if (!ref) return make("div", "miss", `${title} — لم تنزل بعد`);
+function fileIcon(ref, parent) {
+  if (ref.startsWith("y:")) return "video";
+  return parent.name === "صوتيات" ? "audio" : "file";
+}
 
-  if (ref.startsWith("l:")) {
-    const link = withIcon(make("a", "btn", title), "file");
-    link.href = ref.slice(2);
-    link.target = "_blank";
-    link.rel = "noopener";
-    return link;
-  }
+function fileRow(file, parent) {
+  const [title, ref] = file;
+
+  if (!files.isAvailable(file)) return make("div", "miss", `${title} — لم تنزل بعد`);
+  if (files.isReference(file)) return externalLink(title, ref.slice(2));
 
   const row = make("div", "file");
-  const icon = ref.startsWith("y:") ? "video" : parent.name === "صوتيات" ? "audio" : "file";
-  const open = withIcon(make("button", "open", title), icon);
+  const open = withIcon(make("button", "open", title), fileIcon(ref, parent));
   open.onclick = () => ref.startsWith("z:")
-    ? window.open(`https://drive.google.com/uc?export=download&id=${ref.slice(2)}`, "_blank", "noopener")
-    : show(title, ref);
-
-  const mark = make("button", "seen");
-  paintMark(mark, ref);
-  mark.onclick = () => {
-    toggleSeen(ref);
-    paintMark(mark, ref);
-  };
-
-  row.append(open, mark);
+    ? window.open(files.downloadUrl(ref), "_blank", "noopener")
+    : viewer.open(title, ref);
+  row.append(open, seenButton(ref));
   return row;
 }
 
-function progress(label, files, type) {
-  const done = files.filter(f => seen.has(f[1])).length;
-  const line = make("div", `line ${type}`);
-  const track = make("div", "track");
-  const fill = make("i", "fill");
-  const count = make("span", "count", String(done));
-
-  track.append(fill, count);
-  track.style.setProperty("--p", 0);
-  line.append(make("span", "", label), track, make("span", "total", String(files.length)));
-
-  setTimeout(() => track.style.setProperty("--p", files.length ? done / files.length : 0), 50);
-  return line;
-}
-
-function statCard(name, node) {
-  const card = make("div", "stat");
-  card.append(progress(name, allFiles(node), "main"));
+function folderCard(folder, path) {
+  const card = withIcon(make("button", "folder"), "folder");
+  card.append(make("b", "", folder.name), make("small", "", `${files.courseFiles(folder).length} ملف`));
+  card.onclick = () => router.go(path.join("-"));
   return card;
 }
 
-function renderStats() {
-  $("heading").textContent = "الإحصائيات";
-  $("content").className = "";
-  $("content").append(statCard("المجموع", ROOT));
-
-  for (const subject of ROOT.items) {
-    const card = statCard(subject.name, subject);
-    for (const part of subject.items.filter(item => !Array.isArray(item))) {
-      card.append(progress(part.name, allFiles(part), "sub"));
-    }
-    $("content").append(card);
+function resolve(path) {
+  let node = ROOT;
+  const names = [];
+  for (const index of path) {
+    const child = node.items[index];
+    if (!child || Array.isArray(child)) break;
+    node = child;
+    names.push(child.name);
   }
-}
-
-function crumbs(target, node = ROOT, names = []) {
-  if (node === target) return names;
-  for (const item of node.items || []) {
-    if (Array.isArray(item)) continue;
-    const found = crumbs(target, item, [...names, item.name]);
-    if (found) return found;
-  }
-  return null;
+  return { node, names };
 }
 
 function renderFolder(path) {
-  let node = ROOT;
-  for (const i of path) node = node.items[i] || node;
+  const { node, names } = resolve(path);
 
-  $("heading").textContent = path.length ? crumbs(node).join(" › ") : "المواد";
+  $("heading").textContent = names.join(" › ") || "المواد";
+
   $("content").className = "grid";
 
-  node.items.forEach((item, i) => {
-    let el;
-    if (Array.isArray(item)) {
-      el = fileRow(item, node);
-    } else {
-      el = withIcon(make("button", "folder"), "folder");
-      el.append(make("b", "", item.name), make("small", "", `${allFiles(item).length} ملف`));
-      el.onclick = () => go([...path, i].join("-"));
-    }
-    el.style.animationDelay = i * 30 + "ms";
-    $("content").append(el);
+  node.items.forEach((item, index) => {
+    const element = Array.isArray(item) ? fileRow(item, node) : folderCard(item, [...path, index]);
+    element.style.animationDelay = index * 30 + "ms";
+    $("content").append(element);
   });
 
   if (!node.items.length) $("content").append(make("div", "miss", "لم تنزل بعد"));
 }
 
+function progressLine(label, node, type) {
+  const list = files.courseFiles(node);
+  const done = list.filter(([, ref]) => seen.has(ref)).length;
+  const line = make("div", `line ${type}`);
+  const track = make("div", "track");
+
+  track.append(make("i", "fill"), make("span", "count", String(done)));
+  track.style.setProperty("--p", 0);
+  line.append(make("span", "", label), track, make("span", "total", String(list.length)));
+  setTimeout(() => track.style.setProperty("--p", list.length ? done / list.length : 0), 50);
+  return line;
+}
+
+function statCard(name, node, parts = []) {
+  const card = make("div", "stat");
+  card.append(progressLine(name, node, "main"), ...parts.map(part => progressLine(part.name, part, "sub")));
+  return card;
+}
+
+function renderStats() {
+  $("heading").textContent = "الإحصائيات";
+
+  $("content").className = "";
+  $("content").append(
+    statCard("المجموع", ROOT),
+    ...ROOT.items.map(subject => statCard(subject.name, subject, subject.items.filter(item => !Array.isArray(item))))
+  );
+}
+
+function renderSidebar(activeIndex) {
+  $("side").replaceChildren(...ROOT.items.map((subject, index) => {
+    const link = withIcon(make("button", activeIndex === index ? "active" : "", subject.name), "folder");
+    link.onclick = () => router.go(String(index));
+    return link;
+  }));
+}
+
 function fitHeading() {
   const heading = $("heading");
   heading.style.fontSize = "";
+
   if (!document.body.classList.contains("inside")) return;
 
   let size = 16;
@@ -425,109 +487,162 @@ function fitHeading() {
   }
 }
 
-addEventListener("resize", fitHeading);
-
 function render() {
-  const hash = route;
-  const path = hash && hash !== "stats" ? hash.split("-").map(Number) : [];
+  const route = router.route;
+  const isStats = route === "stats";
+  const path = route && !isStats ? route.split("-").map(Number) : [];
 
-  document.body.classList.toggle("inside", hash !== "");
+  document.body.classList.toggle("inside", route !== "");
+
   $("content").replaceChildren();
-  $("back").hidden = !hash;
-  $("back").onclick = () => go(path.slice(0, -1).join("-"));
-  hash === "stats" ? renderStats() : renderFolder(path);
 
+  $("back").hidden = route === "";
+  $("back").onclick = () => router.go(path.slice(0, -1).join("-"));
+
+  isStats ? renderStats() : renderFolder(path);
+
+  renderSidebar(path[0]);
   fitHeading();
-
-  // القائمة الجانبية
-  $("side").replaceChildren(...ROOT.items.map((subject, i) => {
-    const link = withIcon(make("button", path[0] === i ? "active" : "", subject.name), "folder");
-    link.onclick = () => go(String(i));
-    return link;
-  }));
 }
 
-function show(title, ref) {
-  const id = ref.slice(2);
-  const isYouTube = ref.startsWith("y:");
-  const isList = isYouTube && id.startsWith("PL");
-  const drive = `https://drive.google.com/file/d/${id}`;
+const router = {
+  route: location.hash.slice(1),
 
-  $("name").textContent = title;
-  $("player").src = !isYouTube ? `${drive}/preview`
-    : `https://www.youtube.com/embed/${isList ? "videoseries?list=" + id : id}`;
-  $("external").href = !isYouTube ? `${drive}/view`
-    : isList ? `https://www.youtube.com/playlist?list=${id}` : `https://youtu.be/${id}`;
-  $("external").textContent = isYouTube ? "الانتقال إلى YouTube" : "فتح في Drive";
-  $("download").hidden = isYouTube;
-  if (!isYouTube) $("download").href = `https://drive.google.com/uc?export=download&id=${id}`;
-  $("box").showModal();
-}
+  exitTimer: null,
 
-function setMode(dark) {
-  document.documentElement.classList.toggle("dark", dark);
-  $("mode").replaceChildren();
-  withIcon($("mode"), dark ? "sun" : "moon");
-  $("mode").setAttribute("aria-label", dark ? "الوضع الفاتح" : "الوضع الداكن");
-  try { localStorage.setItem("dark", dark ? "1" : "0"); } catch {}
-}
+  push(state, url) {
+    try { history.pushState(state, "", url); } catch {}
+  },
 
-let saved;
-try { saved = localStorage.getItem("dark"); } catch {}
-setMode(saved ? saved === "1" : matchMedia("(prefers-color-scheme: dark)").matches);
+  stay() {
+    $("toast").hidden = true;
+    router.push({ depth: 0, guard: true });
+  },
 
-$("mode").onclick = () => setMode(!document.documentElement.classList.contains("dark"));
-withIcon($("statsBtn"), "chart");
-$("statsBtn").onclick = () => go("stats");
-$("close").onclick = () => $("box").close();
-$("box").onclose = () => $("player").removeAttribute("src");
-let read = [];
-try { read = JSON.parse(localStorage.getItem("readNews")) || []; } catch {}
+  armExit() {
+    if (history.state?.depth !== 0 || history.state.guard) return;
+    try { history.replaceState({ depth: -1 }, ""); } catch { return; }
+    router.push({ depth: 0, guard: true });
+  },
 
-function findFiles(node, places, refs) {
-  return node.items.flatMap(item => {
-    if (!Array.isArray(item)) return findFiles(item, [...places, item.name], refs);
-    return refs.includes(item[1]) ? [{ name: item[0], place: places.join(" ← "), ref: item[1] }] : [];
-  });
-}
+  go(route) {
+    if (history.state?.depth === -1) {
+      clearTimeout(router.exitTimer);
+      router.stay();
+    }
+    const parts = route ? route.split("-") : [];
+    const depth = history.state?.depth || 0;
+    const build = () => {
+      parts.forEach((part, index) => router.push({ depth: index + 1 }, "#" + parts.slice(0, index + 1).join("-")));
+      router.route = route;
+      render();
+    };
 
-const fresh = findFiles(ROOT, [], NEW_FILES.filter(ref => !read.includes(ref)));
-$("newsBtn").classList.toggle("off", !fresh.length);
+    if (!depth) return build();
+    addEventListener("popstate", build, { once: true });
+    history.go(-depth);
+  },
 
-for (const file of fresh) {
-  const item = make("li", "", file.name);
-  item.append(make("small", "", file.place));
-  $("newsList").append(item);
-}
+  onPop() {
+    router.route = location.hash.slice(1);
+    viewer.close();
+    render();
 
-$("newsBtn").onclick = () => $("newsBox").showModal();
-$("newsClose").onclick = () => $("newsBox").close();
-$("newsBox").onclose = () => {
-  read = [...new Set([...read, ...fresh.map(file => file.ref)])];
-  try { localStorage.setItem("readNews", JSON.stringify(read)); } catch {}
-  $("newsBtn").classList.add("off");
+    clearTimeout(router.exitTimer);
+    const leaving = history.state?.depth === -1;
+    $("toast").hidden = !leaving;
+    if (leaving) router.exitTimer = setTimeout(router.stay, 2000);
+  },
+
+  start() {
+    addEventListener("popstate", router.onPop);
+    addEventListener("pointerdown", router.armExit, true);
+    if (history.state) return render();
+
+    const initial = router.route;
+    try { history.replaceState({ depth: 0 }, "", location.pathname + location.search); } catch {}
+    router.go(initial);
+  }
 };
 
-addEventListener("popstate", () => {
-  route = location.hash.slice(1);
-  $("box").close();
-  render();
-  clearTimeout(exitTimer);
-  $("toast").hidden = history.state?.depth !== -1;
-  if (!$("toast").hidden) exitTimer = setTimeout(stay, 2000);
-});
+const viewer = {
+  open(title, ref) {
+    const isYouTube = ref.startsWith("y:");
+    const id = files.id(ref);
+    const isList = isYouTube && id.startsWith("PL");
 
-addEventListener("pointerdown", armExit, true);
+    $("name").textContent = title;
+    $("player").src = !isYouTube ? files.driveUrl(ref, "preview")
+      : `https://www.youtube.com/embed/${isList ? "videoseries?list=" + id : id}`;
+    $("external").href = !isYouTube ? files.driveUrl(ref, "view")
+      : isList ? `https://www.youtube.com/playlist?list=${id}` : `https://youtu.be/${id}`;
+    $("external").textContent = isYouTube ? "الانتقال إلى YouTube" : "فتح في Drive";
+    $("download").hidden = isYouTube;
+    if (!isYouTube) $("download").href = files.downloadUrl(ref);
+    $("box").showModal();
+  },
+
+  close() {
+    $("box").close();
+  }
+};
+
+const theme = {
+  apply(dark) {
+    const label = dark ? "الوضع الفاتح" : "الوضع الداكن";
+    document.documentElement.classList.toggle("dark", dark);
+    $("mode").replaceChildren();
+    withIcon($("mode"), dark ? "sun" : "moon").setAttribute("aria-label", label);
+    storage.write("dark", dark ? 1 : 0);
+  },
+
+  start() {
+    const system = matchMedia("(prefers-color-scheme: dark)").matches;
+    theme.apply(Boolean(storage.read("dark", system)));
+    $("mode").onclick = () => theme.apply(!document.documentElement.classList.contains("dark"));
+  }
+};
+
+const news = {
+  find(node, places, refs) {
+    return node.items.flatMap(item => {
+      if (!Array.isArray(item)) return news.find(item, [...places, item.name], refs);
+      return refs.includes(item[1]) ? [{ name: item[0], place: places.join(" › "), ref: item[1] }] : [];
+    });
+  },
+
+  start() {
+    const read = storage.read("readNews", []);
+    const fresh = news.find(ROOT, [], NEW_FILES.filter(ref => !read.includes(ref)));
+
+    $("newsBtn").classList.toggle("off", !fresh.length);
+    $("newsList").append(...fresh.map(file => {
+      const item = make("li", "", file.name);
+      item.append(make("small", "", file.place));
+      return item;
+    }));
+
+    $("newsBtn").onclick = () => $("newsBox").showModal();
+    $("newsClose").onclick = () => $("newsBox").close();
+    $("newsBox").onclose = () => {
+      storage.write("readNews", [...new Set([...read, ...fresh.map(file => file.ref)])]);
+      $("newsBtn").classList.add("off");
+    };
+  }
+};
+
+withIcon($("statsBtn"), "chart");
+
+$("statsBtn").onclick = () => router.go("stats");
+$("close").onclick = viewer.close;
+$("box").onclose = () => $("player").removeAttribute("src");
+
+addEventListener("resize", fitHeading);
 addEventListener("contextmenu", event => event.preventDefault());
 
-if (!history.state) {
-  const start = location.hash.slice(1);
-  try {
-    history.replaceState({ depth: 0 }, "", location.pathname + location.search);
-    go(start);
-  } catch {}
-}
-render();
+theme.start();
+news.start();
+router.start();
 </script>
 </body>
 </html>
