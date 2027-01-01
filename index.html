@@ -73,6 +73,13 @@ header h1 { order:2 }
 #newsBox li { margin-bottom:6px }
 #newsBox button { align-self:center; padding:6px 20px }
 #newsBox small { display:block; opacity:.7 }
+body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+* { -webkit-tap-highlight-color:transparent }
+:focus:not(:focus-visible) { outline:none }
+body.inside header { display:none }
+body.inside #heading { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-bottom:6px; border-bottom:3px solid var(--g) }
+main { min-width:0 }
+#toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); padding:8px 18px; white-space:nowrap; font-size:.85rem; background:var(--ink); color:var(--bg); border-radius:20px }
 </style>
 </head>
 <body>
@@ -108,6 +115,8 @@ header h1 { order:2 }
   <ul id="newsList"></ul>
   <button id="newsClose">إغلاق</button>
 </dialog>
+
+<div id="toast" role="status" hidden>اسحب مرة أخرى للخروج</div>
 
 <script>
 const folder = (name, items) => ({ name, items });
@@ -268,9 +277,28 @@ function allFiles(node) {
 }
 
 let route = location.hash.slice(1);
+let exitTimer;
+
+function stay() {
+  $("toast").hidden = true;
+  try { history.pushState({ depth: 0, guard: true }, ""); } catch {}
+}
+
+function armExit() {
+  const state = history.state;
+  if (state?.depth !== 0 || state.guard) return;
+  try {
+    history.replaceState({ depth: -1 }, "");
+    history.pushState({ depth: 0, guard: true }, "");
+  } catch {}
+}
 
 function go(hash) {
   const parts = hash ? hash.split("-") : [];
+  if (history.state?.depth === -1) {
+    clearTimeout(exitTimer);
+    stay();
+  }
   const depth = history.state?.depth || 0;
 
   const build = () => {
@@ -352,11 +380,21 @@ function renderStats() {
   }
 }
 
+function crumbs(target, node = ROOT, names = []) {
+  if (node === target) return names;
+  for (const item of node.items || []) {
+    if (Array.isArray(item)) continue;
+    const found = crumbs(target, item, [...names, item.name]);
+    if (found) return found;
+  }
+  return null;
+}
+
 function renderFolder(path) {
   let node = ROOT;
   for (const i of path) node = node.items[i] || node;
 
-  $("heading").textContent = path.length ? node.name : "المواد";
+  $("heading").textContent = path.length ? crumbs(node).join(" › ") : "المواد";
   $("content").className = "grid";
 
   node.items.forEach((item, i) => {
@@ -375,14 +413,31 @@ function renderFolder(path) {
   if (!node.items.length) $("content").append(make("div", "miss", "لم تنزل بعد"));
 }
 
+function fitHeading() {
+  const heading = $("heading");
+  heading.style.fontSize = "";
+  if (!document.body.classList.contains("inside")) return;
+
+  let size = 16;
+  heading.style.fontSize = size + "px";
+  while (heading.scrollWidth > heading.clientWidth && size > 10) {
+    heading.style.fontSize = --size + "px";
+  }
+}
+
+addEventListener("resize", fitHeading);
+
 function render() {
   const hash = route;
   const path = hash && hash !== "stats" ? hash.split("-").map(Number) : [];
 
+  document.body.classList.toggle("inside", hash !== "");
   $("content").replaceChildren();
   $("back").hidden = !hash;
   $("back").onclick = () => go(path.slice(0, -1).join("-"));
   hash === "stats" ? renderStats() : renderFolder(path);
+
+  fitHeading();
 
   // القائمة الجانبية
   $("side").replaceChildren(...ROOT.items.map((subject, i) => {
@@ -457,7 +512,13 @@ addEventListener("popstate", () => {
   route = location.hash.slice(1);
   $("box").close();
   render();
+  clearTimeout(exitTimer);
+  $("toast").hidden = history.state?.depth !== -1;
+  if (!$("toast").hidden) exitTimer = setTimeout(stay, 2000);
 });
+
+addEventListener("pointerdown", armExit, true);
+addEventListener("contextmenu", event => event.preventDefault());
 
 if (!history.state) {
   const start = location.hash.slice(1);
