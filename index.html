@@ -57,14 +57,32 @@ iframe { flex:1; width:100%; min-height:0; border:0; background:#000 }
   aside button.active { background:var(--soft); border-color:var(--g) }
 }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+header h1 { order:2 }
+#newsBtn { margin-inline-start:auto; position:relative; padding:4px 12px; font-size:.85rem }
+#newsBtn.off { display:none }
+#hint { display:none; margin-inline-start:auto; font-size:.7rem; opacity:.65 }
+#newsBtn.off + #hint { display:flex; align-items:center; justify-content:flex-end; gap:6px }
+#hint b { flex:none; width:16px; height:16px; line-height:15px; text-align:center; border:1.5px solid var(--g); border-radius:50%; color:var(--g) }
+#newsBtn::after { content:""; position:absolute; top:-4px; left:-4px; width:11px; height:11px; border-radius:50%; background:#e5383b }
+#mode, #statsBtn { width:36px; height:36px; flex:none; padding:0; justify-content:center; border-radius:50% }
+#mode svg, #statsBtn svg { width:18px; height:18px }
+#newsBox { width:fit-content; min-width:240px; max-width:min(420px,92%); height:fit-content; max-height:80dvh; margin:auto; padding:14px 18px; border:2px solid var(--g); border-radius:16px; overflow:auto }
+#newsBox::backdrop { background:#0008 }
+#newsBox h2 { margin:0; font-size:1.05rem }
+#newsBox ul { margin:10px 0; padding-inline-start:18px }
+#newsBox li { margin-bottom:6px }
+#newsBox button { align-self:center; padding:6px 20px }
+#newsBox small { display:block; opacity:.7 }
 </style>
 </head>
 <body>
 
 <header>
   <h1>الفصل الدراسي 3 - هندسة البرمجيات</h1>
-  <button id="statsBtn">الإحصائيات</button>
-  <button id="mode">الوضع الداكن</button>
+  <button id="statsBtn" aria-label="الإحصائيات" title="الإحصائيات"></button>
+  <button id="newsBtn" class="off">ملفات جديدة</button>
+  <span id="hint"><b aria-hidden="true">!</b> حدّث الصفحة من حين لآخر لرؤية الملفات الجديدة</span>
+  <button id="mode"></button>
 </header>
 
 <div class="layout">
@@ -83,6 +101,12 @@ iframe { flex:1; width:100%; min-height:0; border:0; background:#000 }
     <a class="btn" id="external" target="_blank" rel="noopener"></a>
     <a class="btn" id="download" target="_blank" rel="noopener">تحميل</a>
   </div>
+</dialog>
+
+<dialog id="newsBox">
+  <h2>الملفات الجديدة</h2>
+  <ul id="newsList"></ul>
+  <button id="newsClose">إغلاق</button>
 </dialog>
 
 <script>
@@ -194,9 +218,17 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
   ])
 ]);
 
+const NEW_FILES = [
+  "d:1wSgXM7r7Kc-fILkmPUstsrRhzCZn9PJd",
+  "d:1nvln9iGDhX5GiU3pcmudhM_l3hO5ZEkG"
+];
+
 const $ = id => document.getElementById(id);
 
 const ICONS = {
+  chart:  "M4 20V10M10 20V4M16 20v-7M3 20h18",
+  sun:    "M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5",
+  moon:   "M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z",
   folder: "M3 6h6l2 2h10v11H3z",
   video:  "M3 5h18v14H3zM10 9l5 3-5 3z",
   file:   "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
@@ -235,7 +267,26 @@ function allFiles(node) {
   return node.items.flatMap(allFiles);
 }
 
-const go = hash => location.hash = hash;
+let route = location.hash.slice(1);
+
+function go(hash) {
+  const parts = hash ? hash.split("-") : [];
+  const depth = history.state?.depth || 0;
+
+  const build = () => {
+    parts.forEach((part, i) => {
+      try {
+        history.pushState({ depth: i + 1 }, "", "#" + parts.slice(0, i + 1).join("-"));
+      } catch {}
+    });
+    route = hash;
+    render();
+  };
+
+  if (!depth) return build();
+  addEventListener("popstate", build, { once: true });
+  history.go(-depth);
+}
 
 function fileRow([title, ref], parent) {
   if (!ref) return make("div", "miss", `${title} — لم تنزل بعد`);
@@ -325,7 +376,7 @@ function renderFolder(path) {
 }
 
 function render() {
-  const hash = location.hash.slice(1);
+  const hash = route;
   const path = hash && hash !== "stats" ? hash.split("-").map(Number) : [];
 
   $("content").replaceChildren();
@@ -360,7 +411,9 @@ function show(title, ref) {
 
 function setMode(dark) {
   document.documentElement.classList.toggle("dark", dark);
-  $("mode").textContent = dark ? "الوضع الفاتح" : "الوضع الداكن";
+  $("mode").replaceChildren();
+  withIcon($("mode"), dark ? "sun" : "moon");
+  $("mode").setAttribute("aria-label", dark ? "الوضع الفاتح" : "الوضع الداكن");
   try { localStorage.setItem("dark", dark ? "1" : "0"); } catch {}
 }
 
@@ -369,10 +422,50 @@ try { saved = localStorage.getItem("dark"); } catch {}
 setMode(saved ? saved === "1" : matchMedia("(prefers-color-scheme: dark)").matches);
 
 $("mode").onclick = () => setMode(!document.documentElement.classList.contains("dark"));
+withIcon($("statsBtn"), "chart");
 $("statsBtn").onclick = () => go("stats");
 $("close").onclick = () => $("box").close();
 $("box").onclose = () => $("player").removeAttribute("src");
-addEventListener("hashchange", () => { $("box").close(); render(); });
+let read = [];
+try { read = JSON.parse(localStorage.getItem("readNews")) || []; } catch {}
+
+function findFiles(node, places, refs) {
+  return node.items.flatMap(item => {
+    if (!Array.isArray(item)) return findFiles(item, [...places, item.name], refs);
+    return refs.includes(item[1]) ? [{ name: item[0], place: places.join(" ← "), ref: item[1] }] : [];
+  });
+}
+
+const fresh = findFiles(ROOT, [], NEW_FILES.filter(ref => !read.includes(ref)));
+$("newsBtn").classList.toggle("off", !fresh.length);
+
+for (const file of fresh) {
+  const item = make("li", "", file.name);
+  item.append(make("small", "", file.place));
+  $("newsList").append(item);
+}
+
+$("newsBtn").onclick = () => $("newsBox").showModal();
+$("newsClose").onclick = () => $("newsBox").close();
+$("newsBox").onclose = () => {
+  read = [...new Set([...read, ...fresh.map(file => file.ref)])];
+  try { localStorage.setItem("readNews", JSON.stringify(read)); } catch {}
+  $("newsBtn").classList.add("off");
+};
+
+addEventListener("popstate", () => {
+  route = location.hash.slice(1);
+  $("box").close();
+  render();
+});
+
+if (!history.state) {
+  const start = location.hash.slice(1);
+  try {
+    history.replaceState({ depth: 0 }, "", location.pathname + location.search);
+    go(start);
+  } catch {}
+}
 render();
 </script>
 </body>
