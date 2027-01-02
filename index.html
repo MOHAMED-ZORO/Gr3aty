@@ -1,4 +1,7 @@
 <!doctype html>
+<!--
+  Copyright (c) 2027 MOHAMED KHALID. All rights reserved.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -287,11 +290,16 @@ folder("الفصل الدراسي 3 - هندسة البرمجيات", [
     folder("محاضرات", [
       ["المحاضرة 1", "d:1wSgXM7r7Kc-fILkmPUstsrRhzCZn9PJd"],
       ["المحاضرة 2", "d:1nvln9iGDhX5GiU3pcmudhM_l3hO5ZEkG"]
+    ]),
+
+    folder("فيديوهات", [
+      ["مقدمة", "d:1Rcimc07rMpaxEqKuuF_To8ts36SMvrL0"]
     ])
   ])
 ]);
 
 const NEW_FILES = [
+  "d:1Rcimc07rMpaxEqKuuF_To8ts36SMvrL0",
   "d:16KWp75BXAgBO6rkwaw0RieTUMNc5dZd8",
   "d:1hkbdirZD_Ki0mw0RPbV7vINEtLva9aCA",
   "d:1LWfusXlHfKDP_EsM8dmPC3NxzTRsGFA9",
@@ -383,7 +391,7 @@ function seenButton(ref) {
 }
 
 function fileIcon(ref, parent) {
-  if (ref.startsWith("y:")) return "video";
+  if (ref.startsWith("y:") || parent.name === "فيديوهات") return "video";
   return parent.name === "صوتيات" ? "audio" : "file";
 }
 
